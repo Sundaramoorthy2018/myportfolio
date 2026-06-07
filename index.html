@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SundaraMoorthy — Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0B1F3A; --navy-mid: #15325A; --navy-light: #1E4A82;
+    --gold: #C9963A; --gold-light: #E8B860;
+    --cream: #F5F2EB; --cream-dark: #EAE6DB;
+    --text-dark: #0B1F3A; --text-mid: #3A5070; --text-light: #6B89A8;
+    --white: #FFFFFF; --radius: 4px; --radius-lg: 10px;
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); background: var(--cream); color: var(--text-dark); line-height: 1.6; font-size: 15px; }
+
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 58px;
+    border-bottom: 2px solid var(--gold);
+  }
+  .nav-logo { font-family: var(--font-display); font-size: 1.25rem; color: var(--white); letter-spacing: 0.01em; cursor: pointer; }
+  .nav-logo span { color: var(--gold-light); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--white); text-decoration: none; font-size: 13.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.2s; cursor: pointer; }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  .hero { background: var(--navy); padding: 5rem 2.5rem 4.5rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: 0; right: 0; width: 420px; height: 100%; background: linear-gradient(135deg, transparent 40%, rgba(201,150,58,0.06) 100%); pointer-events: none; }
+  .hero-tag { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-light); border: 1px solid var(--gold-light); padding: 8px 16px; border-radius: var(--radius); margin-bottom: 1.5rem; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(2.4rem, 5vw, 3.6rem); color: var(--white); line-height: 1.12; margin-bottom: 1.2rem; max-width: 600px; font-weight: 400; }
+  .hero h1 em { font-style: italic; color: var(--gold-light); }
+  .hero-sub { font-size: 1.05rem; color: var(--white); max-width: 480px; margin-bottom: 3rem; line-height: 1.7; font-weight: 400; }
+  .hero-actions { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+  
+  .btn-primary { 
+    background: var(--gold-light); 
+    color: var(--navy); 
+    font-family: var(--font-body); 
+    font-weight: 800; 
+    font-size: 15px; 
+    letter-spacing: 0.04em; 
+    padding: 14px 32px; 
+    border-radius: var(--radius); 
+    border: none; 
+    cursor: pointer; 
+    transition: all 0.2s; 
+    display: inline-flex; 
+    align-items: center; 
+    gap: 8px;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(232, 184, 96, 0.3);
+  }
+  .btn-primary:hover { 
+    background: var(--white);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 24px rgba(232, 184, 96, 0.5);
+  }
+  .btn-primary:active { transform: translateY(-1px); }
+
+  .btn-outline { 
+    background: transparent; 
+    color: var(--gold-light); 
+    font-family: var(--font-body); 
+    font-weight: 800; 
+    font-size: 15px; 
+    letter-spacing: 0.04em;
+    padding: 14px 32px; 
+    border-radius: var(--radius); 
+    border: 2px solid var(--gold-light); 
+    cursor: pointer; 
+    transition: all 0.2s; 
+    display: inline-flex; 
+    align-items: center; 
+    gap: 8px;
+    text-decoration: none;
+  }
+  .btn-outline:hover { 
+    background: var(--gold-light);
+    color: var(--navy);
+    transform: translateY(-3px);
+  }
+  .btn-outline:active { transform: translateY(-1px); }
+
+  .stats-bar { background: var(--cream-dark); border-bottom: 1px solid rgba(11,31,58,0.12); display: flex; justify-content: center; flex-wrap: wrap; }
+  .stat-item { padding: 1.4rem 3rem; text-align: center; border-right: 1px solid rgba(11,31,58,0.1); }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { display: block; font-family: var(--font-display); font-size: 1.9rem; color: var(--navy); line-height: 1; margin-bottom: 4px; }
+  .stat-label { font-size: 12px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-light); }
+
+  section { padding: 4.5rem 2.5rem; max-width: 900px; margin: 0 auto; }
+  .section-eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+  .section-title { font-family: var(--font-display); font-size: clamp(1.7rem, 3vw, 2.4rem); color: var(--navy); margin-bottom: 2.5rem; line-height: 1.2; }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+  .skill-card { background: var(--white); border: 1px solid rgba(11,31,58,0.1); border-radius: var(--radius-lg); padding: 1.25rem 1.4rem; transition: border-color 0.2s, transform 0.18s; }
+  .skill-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .skill-card-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); margin-bottom: 0.5rem; }
+  .skill-card-title { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 0.8rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 11.5px; background: var(--cream-dark); color: var(--navy-mid); padding: 3px 10px; border-radius: 100px; font-weight: 500; }
+
+  .projects-list { display: flex; flex-direction: column; gap: 1.25rem; }
+  .project-card { background: var(--white); border: 1px solid rgba(11,31,58,0.1); border-left: 4px solid var(--gold); border-radius: var(--radius-lg); padding: 1.5rem 1.75rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; transition: box-shadow 0.2s, transform 0.18s; }
+  .project-card:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(11,31,58,0.08); }
+  .project-title { font-size: 1rem; font-weight: 600; color: var(--navy); margin-bottom: 0.4rem; }
+  .project-desc { font-size: 13.5px; color: var(--text-mid); line-height: 1.6; }
+  .project-badge { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; background: var(--navy); color: rgba(255,255,255,0.85); padding: 5px 12px; border-radius: var(--radius); white-space: nowrap; align-self: flex-start; flex-shrink: 0; }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+  .about-text { font-size: 15px; color: var(--text-mid); line-height: 1.8; }
+  .about-text p + p { margin-top: 1rem; }
+  .about-details { background: var(--white); border: 1px solid rgba(11,31,58,0.1); border-radius: var(--radius-lg); padding: 1.5rem; }
+  .detail-row { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(11,31,58,0.07); font-size: 14px; }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-label { font-weight: 600; color: var(--navy); min-width: 90px; padding-top: 1px; }
+  .detail-val { color: var(--text-mid); }
+
+  .contact-wrap { background: var(--navy); padding: 4rem 2.5rem; text-align: center; }
+  .contact-wrap .section-eyebrow { color: var(--gold-light); }
+  .contact-wrap .section-title { color: var(--white); margin-bottom: 0.8rem; }
+  .contact-sub { color: var(--white); margin-bottom: 2rem; font-size: 15px; }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .contact-link { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: var(--radius); background: var(--gold-light); border: none; color: var(--navy); text-decoration: none; font-size: 14px; font-weight: 700; transition: all 0.2s; }
+  .contact-link:hover { background: var(--white); transform: translateY(-2px); }
+
+  footer { background: #070F1C; color: rgba(255,255,255,0.38); text-align: center; font-size: 13px; padding: 1.5rem; }
+  .section-divider { border: none; border-top: 1px solid rgba(11,31,58,0.1); margin: 0 2.5rem; }
+
+  @media (max-width: 640px) {
+    nav { padding: 0 1.25rem; }
+    .hero { padding: 3.5rem 1.25rem 3rem; }
+    section { padding: 3rem 1.25rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .project-card { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" onclick="scrollToSection('home')">SM<span>.</span></div>
+  <ul class="nav-links">
+    <li><a onclick="scrollToSection('skills')">Skills</a></li>
+    <li><a onclick="scrollToSection('projects')">Projects</a></li>
+    <li><a onclick="scrollToSection('about')">About</a></li>
+    <li><a onclick="scrollToSection('contact')">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero" id="home">
+  <div style="max-width:900px; margin:0 auto;">
+    <span class="hero-tag">FULL-STACK DEVELOPER · TAMIL NADU, INDIA</span>
+    <h1>Building <em>robust</em> software for real-world business.</h1>
+    <p class="hero-sub">5 years of hands-on experience crafting business management systems, payment platforms, and CRM software — currently at Genuine IT Solution, Tamil Nadu.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="scrollToSection('projects')" style="background: #FFD700 !important; color: #0B1F3A !important; font-weight: 900 !important; padding: 16px 36px !important; font-size: 16px !important; border: none !important; border-radius: 6px !important;">View My Work →</button>
+      <button class="btn-outline" onclick="scrollToSection('contact')" style="background: transparent !important; color: #FFD700 !important; border: 3px solid #FFD700 !important; font-weight: 900 !important; padding: 16px 36px !important; font-size: 16px !important; border-radius: 6px !important;">Get in Touch</button>
+    </div>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-num">5+</span>
+    <span class="stat-label">Years Experience</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">10+</span>
+    <span class="stat-label">Projects Delivered</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">3</span>
+    <span class="stat-label">Core Stacks</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">∞</span>
+    <span class="stat-label">Bugs Squashed</span>
+  </div>
+</div>
+
+<section id="skills">
+  <p class="section-eyebrow">Expertise</p>
+  <h2 class="section-title">Technologies & Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-label">Frontend</div>
+      <div class="skill-card-title">UI Development</div>
+      <div class="skill-tags"><span class="tag">Angular</span><span class="tag">HTML/CSS</span><span class="tag">TypeScript</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-label">Backend</div>
+      <div class="skill-card-title">Server & APIs</div>
+      <div class="skill-tags"><span class="tag">Node.js</span><span class="tag">ASP.NET Core</span><span class="tag">REST APIs</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-label">Database</div>
+      <div class="skill-card-title">Data Management</div>
+      <div class="skill-tags"><span class="tag">MySQL</span><span class="tag">SQL Server</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-label">Tools & Cloud</div>
+      <div class="skill-card-title">DevOps & Infra</div>
+      <div class="skill-tags"><span class="tag">Git</span><span class="tag">Oracle Cloud</span><span class="tag">GCP</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-label">Payments</div>
+      <div class="skill-card-title">Fintech & ERP</div>
+      <div class="skill-tags"><span class="tag">UPI/Razorpay</span><span class="tag">GST/TDS</span><span class="tag">Vouchers</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-label">E-Commerce</div>
+      <div class="skill-card-title">Shopping Platforms</div>
+      <div class="skill-tags"><span class="tag">Product Catalog</span><span class="tag">Order Management</span><span class="tag">Inventory</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section id="projects">
+  <p class="section-eyebrow">Work</p>
+  <h2 class="section-title">Featured Projects</h2>
+  <div class="projects-list">
+    <div class="project-card">
+      <div>
+        <div class="project-title">TN24 Agrifresh — E-Commerce Platform</div>
+        <div class="project-desc">Full-stack agricultural e-commerce platform connecting farmers and consumers across Tamil Nadu. Features real-time inventory management, product catalog with quality grading, order tracking, and integrated payment gateway for seamless transactions.</div>
+      </div>
+      <span class="project-badge">Angular · Node.js · MySQL</span>
+    </div>
+    <div class="project-card">
+      <div>
+        <div class="project-title">Orcas Pharma - E-Commerce Platform</div>
+        <div class="project-desc">Comprehensive e-commerce platform for pharmaceutical distribution with inventory tracking, prescription management, medicine stock control, vendor management, and regulatory compliance reporting for multi-branch pharmacy operations.</div>
+      </div>
+      <span class="project-badge">ASP.NET · SQL Server</span>
+    </div>
+    <div class="project-card">
+      <div>
+        <div class="project-title">Payment Approval Voucher Software - DNC Chit Pvt Ltd</div>
+        <div class="project-desc">Custom payment approval and voucher management system for chit fund company to manage customer relationships, chit group tracking, member communications, and collection workflows with GST-compliant reporting.</div>
+      </div>
+      <span class="project-badge">ASP.NET · SQL Server</span>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section id="about">
+  <p class="section-eyebrow">About Me</p>
+  <h2 class="section-title">The person behind the code</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm SundaraMoorthy, a full-stack developer with 5 years of experience building business-critical software. I currently work at <strong style="color:var(--navy);">Genuine IT Solution</strong>, Tamil Nadu, where I design and develop finance and CRM platforms for real businesses.</p>
+      <p>My recent work spans agricultural e-commerce (TN24 Agrifresh), pharmaceutical e-commerce (Orcas Pharma), and payment voucher systems for chit funds — all built to handle the nuances of Indian business operations: GST compliance, UPI integrations, inventory management, and multi-level workflows.</p>
+      <p>I enjoy turning complex business requirements into clean, efficient software — whether that's a well-structured database schema, a smooth Angular UI, or a reliable backend API.</p>
+    </div>
+    <div class="about-details">
+      <div class="detail-row">
+        <span class="detail-label">Name</span>
+        <span class="detail-val">SundaraMoorthy</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Location</span>
+        <span class="detail-val">Tamil Nadu, India</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Current Role</span>
+        <span class="detail-val">Developer, Genuine IT Solution</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Experience</span>
+        <span class="detail-val">5+ Years</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Stack</span>
+        <span class="detail-val">Angular · Node.js · ASP.NET</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Database</span>
+        <span class="detail-val">MySQL · SQL Server</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Email</span>
+        <span class="detail-val" style="color:var(--navy-light);">sundaramoorthy2018<br>@gmail.com</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">GitHub</span>
+        <span class="detail-val" style="color:var(--navy-light);">sundaramoorthy2018</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Available</span>
+        <span class="detail-val" style="color:#1D9E75; font-weight:600;">Open to opportunities</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="contact-wrap" id="contact">
+  <div style="max-width:600px; margin:0 auto;">
+    <p class="section-eyebrow">Contact</p>
+    <h2 class="section-title">Let's work together.</h2>
+    <p class="contact-sub">Have a project in mind or want to discuss a technical problem? Drop me a message — I'd love to hear from you.</p>
+    <div class="contact-links">
+      <a href="mailto:sundaramoorthy2018@gmail.com" class="contact-link">✉ sundaramoorthy2018@gmail.com</a>
+      <a href="https://github.com/sundaramoorthy2018" class="contact-link">⌥ GitHub</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 SundaraMoorthy · Tamil Nadu, India · Built with purpose, shipped with care.
+</footer>
+
+<script>
+function scrollToSection(sectionId) {
+  const element = document.getElementById(sectionId);
+  if (element) {
+    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+</script>
+
+</body>
+</html>
